@@ -5,8 +5,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "../utils/hooks/useAuth";
 
 export default async function DashboardLayout({ children }) {
-  const { checkAuth } = useAuth();
+  const { checkAuth, checkAdmin } = useAuth();
   await checkAuth();
+  await checkAdmin();
 
   return (
     <div className="min-h-screen bg-background text-foreground">

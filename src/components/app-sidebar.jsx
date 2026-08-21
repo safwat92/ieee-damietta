@@ -43,10 +43,17 @@ const data = {
       icon: <LayoutDashboardIcon />,
     },
     {
+      title: "Members",
+      url: "/dashboard/members",
+      icon: <UsersIcon />,
+    },
+    {
       title: "Events",
       url: "/dashboard/events",
       icon: <ListIcon />,
     },
+
+    
     {
       title: "Automation dates",
       url: "/dashboard/automation",
@@ -57,11 +64,7 @@ const data = {
     //   url: "#",
     //   icon: <FolderIcon />,
     // },
-    // {
-    //   title: "Members",
-    //   url: "#",
-    //   icon: <UsersIcon />,
-    // },
+    
   ],
 };
 

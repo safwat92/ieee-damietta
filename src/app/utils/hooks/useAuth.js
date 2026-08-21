@@ -26,5 +26,12 @@ export function useAuth() {
     return user;
   };
 
-  return { getUserData, checkAuth, getProfileData };
+  const checkAdmin = async () => {
+    const user = await getUserData();
+    const profile = await getProfileData(user.id);
+    if (profile.role !== "admin") redirect("/");
+    return profile;
+  }
+
+  return { getUserData, checkAuth, getProfileData, checkAdmin };
 }
