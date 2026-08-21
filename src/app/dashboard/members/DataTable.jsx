@@ -48,8 +48,15 @@ import {
   Users,
   RotateCcw,
 } from "lucide-react";
+import { supabase } from "@/app/utils/supabase/client";
+import { toast } from "sonner";
 
-export function DataTable({ columns, data = [], isLoading = false, onRefresh }) {
+export function DataTable({
+  columns,
+  data = [],
+  isLoading = false,
+  onRefresh,
+}) {
   const [sorting, setSorting] = React.useState([]);
   const [columnFilters, setColumnFilters] = React.useState([]);
   const [globalFilter, setGlobalFilter] = React.useState("");
@@ -65,6 +72,44 @@ export function DataTable({ columns, data = [], isLoading = false, onRefresh }) 
     return Array.from(set);
   }, [data]);
 
+  const handleToggleAdmin = async (user) => {
+    const currentRole = (user.role || "").toLowerCase();
+    const newRole = currentRole === "admin" ? "user" : "admin";
+
+    toast.promise(
+      async () => {
+        const { error } = await supabase
+          .from("profiles")
+          .update({ role: newRole })
+          .eq("id", user.id);
+
+        if (error) throw error;
+        if (onRefresh) await onRefresh();
+      },
+      {
+        loading: `Updating role for ${user.username || "user"}...`,
+        success: `User ${user.username || "user"} role updated to "${newRole}".`,
+        error: (err) => `Failed to update role: ${err.message}`,
+      },
+    );
+  };
+
+  const handleDeleteUser = async (user) => {
+    const confirmDelete = window.confirm(
+      `Are you sure you want to delete account for "${user.username || user.id}"? This action cannot be undone.`,
+    );
+    if (!confirmDelete) return;
+
+    try {
+      const { error } = await supabase
+        .from("profiles")
+        .delete()
+        .eq("id", user.id);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   const table = useReactTable({
     data,
     columns,
@@ -73,6 +118,10 @@ export function DataTable({ columns, data = [], isLoading = false, onRefresh }) 
       columnFilters,
       globalFilter,
       columnVisibility,
+    },
+    meta: {
+      onToggleAdmin: handleToggleAdmin,
+      onDeleteUser: handleDeleteUser,
     },
     onSortingChange: setSorting,
     onColumnFiltersChange: setColumnFilters,
@@ -100,7 +149,8 @@ export function DataTable({ columns, data = [], isLoading = false, onRefresh }) 
     setSorting([]);
   };
 
-  const isFiltered = globalFilter !== "" || roleFilter !== "all" || columnFilters.length > 0;
+  const isFiltered =
+    globalFilter !== "" || roleFilter !== "all" || columnFilters.length > 0;
 
   return (
     <div className="space-y-4">
@@ -213,12 +263,15 @@ export function DataTable({ columns, data = [], isLoading = false, onRefresh }) 
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id} className="hover:bg-transparent">
                 {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id} className="h-11 text-xs font-semibold text-muted-foreground">
+                  <TableHead
+                    key={header.id}
+                    className="h-11 text-xs font-semibold text-muted-foreground"
+                  >
                     {header.isPlaceholder
                       ? null
                       : flexRender(
                           header.column.columnDef.header,
-                          header.getContext()
+                          header.getContext(),
                         )}
                   </TableHead>
                 ))}
@@ -261,7 +314,7 @@ export function DataTable({ columns, data = [], isLoading = false, onRefresh }) 
                     <TableCell key={cell.id} className="py-3">
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -372,4 +425,3 @@ export function DataTable({ columns, data = [], isLoading = false, onRefresh }) 
     </div>
   );
 }
-

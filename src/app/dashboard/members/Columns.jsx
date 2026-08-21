@@ -57,18 +57,27 @@ export const columns = [
     },
     cell: ({ row }) => {
       const username = row.getValue("username") || "Unnamed User";
-      const profileImg = row.original.profile;
+      const profileImg = row.original.profile || "/images/anonymous-profile.jpg";
       const initials = getInitials(username);
       const userId = row.original.id;
 
       return (
         <div className="flex items-center gap-3">
-          <Avatar className="size-9 border border-border/50">
-            {profileImg ? (
-              <AvatarImage src={profileImg} alt={username} className="object-cover" />
-            ) : null}
-            <AvatarFallback className="bg-primary/10 text-primary font-semibold text-xs">
-              {initials}
+          <Avatar className="size-9 border border-border/50 bg-muted">
+            <AvatarImage
+              src={profileImg}
+              alt={username}
+              className="object-cover"
+              onError={(e) => {
+                e.currentTarget.src = "/images/anonymous-profile.jpg";
+              }}
+            />
+            <AvatarFallback className="bg-muted p-0">
+              <img
+                src="/images/anonymous-profile.jpg"
+                alt="anonymous profile"
+                className="size-full object-cover rounded-full"
+              />
             </AvatarFallback>
           </Avatar>
           <div className="flex flex-col min-w-0">
@@ -150,8 +159,9 @@ export const columns = [
   }),
   columnHelper.display({
     id: "actions",
-    cell: ({ row }) => {
+    cell: ({ row, table }) => {
       const user = row.original;
+      const isAdmin = (user.role || "").toLowerCase() === "admin";
 
       const handleCopyId = () => {
         if (user.id) {
@@ -176,7 +186,7 @@ export const columns = [
                 <MoreHorizontal className="size-4" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-48">
+            <DropdownMenuContent align="end" className="w-52">
               <DropdownMenuLabel>Actions</DropdownMenuLabel>
               <DropdownMenuItem onClick={handleCopyId} className="cursor-pointer">
                 <Copy className="mr-2 size-4" /> Copy User ID
@@ -185,11 +195,27 @@ export const columns = [
                 <Copy className="mr-2 size-4" /> Copy Username
               </DropdownMenuItem>
               <DropdownMenuSeparator />
+              {isAdmin ? (
+                <DropdownMenuItem
+                  onClick={() => table.options.meta?.onToggleAdmin?.(user)}
+                  className="cursor-pointer text-amber-600 dark:text-amber-400 font-medium"
+                >
+                  <ShieldCheck className="mr-2 size-4" /> Remove Admin Role
+                </DropdownMenuItem>
+              ) : (
+                <DropdownMenuItem
+                  onClick={() => table.options.meta?.onToggleAdmin?.(user)}
+                  className="cursor-pointer font-medium"
+                >
+                  <ShieldAlert className="mr-2 size-4" /> Make Admin
+                </DropdownMenuItem>
+              )}
+              <DropdownMenuSeparator />
               <DropdownMenuItem
-                onClick={() => toast.info(`User Role: ${user.role || 'user'}`)}
-                className="cursor-pointer"
+                onClick={() => table.options.meta?.onDeleteUser?.(user)}
+                className="cursor-pointer text-destructive focus:text-destructive focus:bg-destructive/10"
               >
-                <UserCheck className="mr-2 size-4" /> View Info
+                <UserCheck className="mr-2 size-4 text-destructive" /> Remove Account
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
