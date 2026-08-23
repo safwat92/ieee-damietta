@@ -82,8 +82,8 @@ const UserDetails = ({ username, profile }) => {
       let { data: oldProfileUrl, error: profileError } = await supabase.from("profiles").select("profile").eq("id", userId).single();
 
       let patternToSearch = "/profile_images";
-      let urlSubstr = oldProfileUrl?.profile.indexOf(patternToSearch);
-      let oldProfile = oldProfileUrl?.profile.substring(urlSubstr + patternToSearch.length + 1);
+      let urlSubstr = oldProfileUrl?.profile?.indexOf(patternToSearch);
+      let oldProfile = oldProfileUrl?.profile?.substring(urlSubstr + patternToSearch.length + 1);
 
       if (profileError) {
         throw profileError;
