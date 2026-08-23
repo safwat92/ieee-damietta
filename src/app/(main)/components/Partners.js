@@ -2,6 +2,11 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Handshake } from "lucide-react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Navigation, Pagination } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
 
 const partners = [
   {
@@ -59,6 +64,13 @@ const partners = [
     name: "MEGA",
     link: "https://megateam.vercel.app/",
     color: "#ef4444",
+  },
+  {
+    src: "/images/partners/du-racing.png",
+    alt: "Du Racing",
+    name: "Du Racing",
+    link: "https://www.facebook.com/share/19DXV5JCsj/",
+    color: "#030014",
   },
 ];
 
@@ -140,20 +152,16 @@ const OctagonFrame = ({ color }) => (
   </>
 );
 
-const PartnerCard = ({ partner, index }) => {
+const PartnerCard = ({ partner }) => {
   return (
     <motion.a
       href={partner.link}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Visit ${partner.name}`}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.5, delay: index * 0.08 }}
       whileHover="hover"
       animate="rest"
-      className="group relative block no-underline"
+      className="group relative block no-underline w-full"
     >
       <OctagonFrame color={partner.color} />
 
@@ -191,7 +199,7 @@ const PartnerCard = ({ partner, index }) => {
 
 const Partners = () => {
   return (
-    <section className="section py-16 md:py-24">
+    <section className="section py-16 md:py-24 overflow-hidden w-full">
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -204,12 +212,29 @@ const Partners = () => {
         </motion.div>
 
         <PartnerIntroBadge />
+      </div>
 
-        <div className="mx-auto grid max-w-3xl grid-cols-2 gap-5 sm:gap-7 lg:max-w-5xl lg:grid-cols-4 lg:gap-8 px-4">
+      <div className="w-full overflow-hidden">
+        <Swiper
+          modules={[Navigation, Pagination, Autoplay]}
+          centeredSlides={true}
+          spaceBetween={24}
+          slidesPerView="auto"
+          loop={true}
+          speed={15000}
+          autoplay={{
+            delay: 0,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: false,
+          }}
+          className="[&_.swiper-wrapper]:!ease-linear group mx-auto w-full"
+        >
           {partners.map((partner, index) => (
-            <PartnerCard key={partner.alt} partner={partner} index={index} />
+            <SwiperSlide key={`${partner.alt}-${index}`} className="!w-[220px] sm:!w-[240px]">
+              <PartnerCard partner={partner} />
+            </SwiperSlide>
           ))}
-        </div>
+        </Swiper>
       </div>
     </section>
   );
