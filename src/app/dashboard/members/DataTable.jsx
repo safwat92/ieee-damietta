@@ -100,14 +100,22 @@ export function DataTable({
     );
     if (!confirmDelete) return;
 
-    try {
-      const { error } = await supabase
-        .from("profiles")
-        .delete()
-        .eq("id", user.id);
-    } catch (error) {
-      console.log(error);
-    }
+    toast.promise(
+      async () => {
+        const { error } = await supabase
+          .from("profiles")
+          .delete()
+          .eq("id", user.id);
+
+        if (error) throw error;
+        if (onRefresh) await onRefresh();
+      },
+      {
+        loading: `Deleting user ${user.username || "account"}...`,
+        success: `User ${user.username || "account"} deleted successfully.`,
+        error: (err) => `Failed to delete user: ${err.message}`,
+      },
+    );
   };
 
   const table = useReactTable({

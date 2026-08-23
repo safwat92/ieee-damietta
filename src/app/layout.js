@@ -2,6 +2,7 @@ import "./globals.css";
 import PageTransition from "./components/PageTransition";
 import GlobalBackground from "./components/GlobalBackground";
 import LoadingOverlay from "./components/LoadingOverlay";
+import { Toaster } from "@/components/ui/sonner";
 
 // Convert HTML metadata tags into Next.js metadata format
 export const metadata = {
@@ -83,6 +84,7 @@ export default function RootLayout({ children }) {
           <LoadingOverlay />
           <PageTransition>{children}</PageTransition>
           <GlobalBackground />
+          <Toaster richColors position="top-right" />
       </body>
     </html>
   );

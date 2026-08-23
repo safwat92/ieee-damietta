@@ -7,7 +7,7 @@ import { getCroppedImg } from "@/app/utils/helpers/cropImage";
 import { useRouter } from "next/navigation";
 
 
-const UserDetails = ({ username, profile}) => {
+const UserDetails = ({ username, profile }) => {
   const inputRef = useRef(null);
   const [openModal, setOpenModal] = useState(false);
   const [image, setImage] = useState(null);
@@ -17,7 +17,7 @@ const UserDetails = ({ username, profile}) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [userId, setUserId] = useState(null);
-const router = useRouter();
+  const router = useRouter();
   useEffect(() => {
     const fetchProfile = async () => {
       const {
@@ -78,6 +78,27 @@ const router = useRouter();
       const file = dataURLtoFile(croppedDataUrl, `${userId}-${Date.now()}.jpg`);
       const filePath = `profile_images/${userId}-${Date.now()}.jpg`;
 
+      // remove old image before uploading new one
+      let { data: oldProfileUrl, error: profileError } = await supabase.from("profiles").select("profile").eq("id", userId).single();
+
+      let patternToSearch = "/profile_images";
+      let urlSubstr = oldProfileUrl?.profile.indexOf(patternToSearch);
+      let oldProfile = oldProfileUrl?.profile.substring(urlSubstr + patternToSearch.length + 1);
+
+      if (profileError) {
+        throw profileError;
+      }
+
+      if (oldProfile) {
+        console.log("old profile", oldProfile);
+        const { error: removeError } = await supabase
+          .storage
+          .from("profile_images")
+          .remove([oldProfile]);
+
+        if (removeError) throw removeError;
+      }
+
       const { error: uploadError } = await supabase.storage
         .from("profile_images")
         .upload(filePath, file, {
@@ -115,98 +136,98 @@ const router = useRouter();
     }
   };
 
-  const handleClose = () => {
-    setOpenModal(false);
-    setImage(null);
-    setCrop({ x: 0, y: 0 });
-    setZoom(1);
-    setCroppedAreaPixels(null);
-    setError("");
-  };
+const handleClose = () => {
+  setOpenModal(false);
+  setImage(null);
+  setCrop({ x: 0, y: 0 });
+  setZoom(1);
+  setCroppedAreaPixels(null);
+  setError("");
+};
 
-  return (
-    <div className="flex flex-col items-center text-center">
-      <div className="relative cursor-pointer" onClick={handleProfile}>
-        <img
-          src={profile}
-          alt="profile"
-          className="rounded-full size-24 object-cover"
-        />
-        <SquarePen className="absolute bottom-0 right-0 size-4 bg-ieee-primary rounded-full p-2 box-content" />
-      </div>
+return (
+  <div className="flex flex-col items-center text-center">
+    <div className="relative cursor-pointer" onClick={handleProfile}>
+      <img
+        src={profile}
+        alt="profile"
+        className="rounded-full size-24 object-cover"
+      />
+      <SquarePen className="absolute bottom-0 right-0 size-4 bg-ieee-primary rounded-full p-2 box-content" />
+    </div>
 
-      <div className="pt-4 text-xl">
-        <h2>{username}</h2>
-        <p className="text-ieee-primary font-bold">IEEE User</p>
-      </div>
+    <div className="pt-4 text-xl">
+      <h2>{username}</h2>
+      <p className="text-ieee-primary font-bold">IEEE User</p>
+    </div>
 
-      {openModal && (
-        <div className="fixed inset-0 z-9999 flex items-center justify-center bg-black/70 p-4">
-          <div className="relative w-full max-w-3xl rounded-3xl bg-slate-900 p-6 shadow-2xl">
-            <button
-              type="button"
-              className="absolute right-4 top-4 rounded-full bg-slate-800 p-2 text-gray-300 hover:bg-slate-700"
-              onClick={handleClose}
-            >
-              <X className="size-4" />
-            </button>
+    {openModal && (
+      <div className="fixed inset-0 z-9999 flex items-center justify-center bg-black/70 p-4">
+        <div className="relative w-full max-w-3xl rounded-3xl bg-slate-900 p-6 shadow-2xl">
+          <button
+            type="button"
+            className="absolute right-4 top-4 rounded-full bg-slate-800 p-2 text-gray-300 hover:bg-slate-700"
+            onClick={handleClose}
+          >
+            <X className="size-4" />
+          </button>
 
-            <h3 className="mb-4 text-xl font-semibold">
-              Upload and Crop Profile Image
-            </h3>
-            <div className="mt-6">
-              <input
-                ref={inputRef}
-                type="file"
-                accept="image/*"
-                className="hidden"
-                onChange={onFileChange}
-              />
+          <h3 className="mb-4 text-xl font-semibold">
+            Upload and Crop Profile Image
+          </h3>
+          <div className="mt-6">
+            <input
+              ref={inputRef}
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={onFileChange}
+            />
 
-              {!image ? (
-                <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-white/10 bg-slate-950/60 px-6 py-10 text-center">
-                  <p className="mb-3 text-gray-300">
-                    Max image upload size is 1MB
-                  </p>
+            {!image ? (
+              <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-white/10 bg-slate-950/60 px-6 py-10 text-center">
+                <p className="mb-3 text-gray-300">
+                  Max image upload size is 1MB
+                </p>
+                <button
+                  type="button"
+                  className="rounded-full bg-ieee-primary px-5 py-2 text-sm font-semibold text-white hover:bg-ieee-primary/90"
+                  onClick={() => inputRef.current?.click()}
+                >
+                  Choose Image
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                <ImageCropper
+                  image={image}
+                  crop={crop}
+                  setCrop={setCrop}
+                  zoom={zoom}
+                  setZoom={setZoom}
+                  onCropComplete={onCropComplete}
+                />
+
+                {error && <p className="text-sm text-red-400">{error}</p>}
+
+                <div className="flex flex-col gap-3 sm:flex-row sm:justify-end">
                   <button
                     type="button"
-                    className="rounded-full bg-ieee-primary px-5 py-2 text-sm font-semibold text-white hover:bg-ieee-primary/90"
-                    onClick={() => inputRef.current?.click()}
+                    className="rounded-full bg-ieee-primary px-4 py-2 text-sm font-semibold text-white hover:bg-ieee-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
+                    onClick={handleUpload}
+                    disabled={loading}
                   >
-                    Choose Image
+                    {loading ? "Uploading..." : "Upload"}
                   </button>
                 </div>
-              ) : (
-                <div className="space-y-4">
-                  <ImageCropper
-                    image={image}
-                    crop={crop}
-                    setCrop={setCrop}
-                    zoom={zoom}
-                    setZoom={setZoom}
-                    onCropComplete={onCropComplete}
-                  />
-
-                  {error && <p className="text-sm text-red-400">{error}</p>}
-
-                  <div className="flex flex-col gap-3 sm:flex-row sm:justify-end">
-                    <button
-                      type="button"
-                      className="rounded-full bg-ieee-primary px-4 py-2 text-sm font-semibold text-white hover:bg-ieee-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
-                      onClick={handleUpload}
-                      disabled={loading}
-                    >
-                      {loading ? "Uploading..." : "Upload"}
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </div>
-      )}
-    </div>
-  );
+      </div>
+    )}
+  </div>
+);
 };
 
 export default UserDetails;
