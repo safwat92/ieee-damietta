@@ -59,6 +59,20 @@ const partners = [
     color: "#0284c7",
   },
   {
+    src: "/images/partners/ieee-eui.png",
+    alt: "IEEE EUI",
+    name: "IEEE EUI",
+    link: "https://www.ieee-eui.com/",
+    color: "#0284c7",
+  },
+  {
+    src: "/images/partners/bridge.png",
+    alt: "Bridge",
+    name: "Bridge",
+    link: "https://www.ieee-eui.com/events/bridgex-summit",
+    color: "#8136b1ff",
+  },
+  {
     src: "/images/partners/mega.jpg",
     alt: "MEGA",
     name: "MEGA",
