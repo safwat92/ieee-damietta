@@ -67,8 +67,8 @@ const partners = [
   },
   {
     src: "/images/partners/bridge.png",
-    alt: "Bridge",
-    name: "Bridge",
+    alt: "Bridge X",
+    name: "Bridge X",
     link: "https://www.ieee-eui.com/events/bridgex-summit",
     color: "#8136b1ff",
   },
@@ -192,7 +192,7 @@ const PartnerCard = ({ partner }) => {
             src={partner.src}
             alt={partner.alt}
             fill
-            className="object-cover"
+            className="object-contain"
             sizes="(max-width: 768px) 80px, 96px"
           />
         </div>
