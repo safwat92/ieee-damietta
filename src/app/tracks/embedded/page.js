@@ -6,6 +6,31 @@ import BestMemberSpotlight from "../micro/components/BestMemberSpotlight";
 
 const trackName = "Embedded System";
 
+export const metadata = {
+  title: "Embedded Systems Track",
+  description:
+    "Build real embedded systems hardware and firmware at IEEE Damietta RAS. Led by Head Eng. Yahia Hagag, Vice Head Eng. Omar Salama, and featuring Best Member Dina Hamza.",
+  keywords: [
+    "IEEE Damietta",
+    "Embedded Systems",
+    "Microcontrollers",
+    "Firmware",
+    "C/C++ Programming",
+    "RAS Track",
+    "Damietta University",
+  ],
+  alternates: {
+    canonical: "https://ieeedamietta.org/tracks/embedded",
+  },
+  openGraph: {
+    title: "IEEE Damietta | Embedded Systems Track",
+    description:
+      "Meet the team and best member behind the IEEE Damietta Embedded Systems track.",
+    url: "https://ieeedamietta.org/tracks/embedded",
+    images: ["/images/logo.jpg"],
+  },
+};
+
 const trackTeam = {
   viceHead: {
     name: "Eng. Omar Salama",

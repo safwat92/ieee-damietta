@@ -6,6 +6,30 @@ import BestMemberSpotlight from "../micro/components/BestMemberSpotlight";
 
 const trackName = "Advanced Electronics";
 
+export const metadata = {
+  title: "Advanced Electronics Track",
+  description:
+    "Explore advanced circuit design and hardware systems at IEEE Damietta RAS. Led by Head Eng. Youssef Ahmed, Vice Head Eng. Eyad Fayed, and featuring Best Member Mohamed Ehab Rizk.",
+  keywords: [
+    "IEEE Damietta",
+    "Advanced Electronics",
+    "Circuit Design",
+    "Hardware Systems",
+    "RAS Track",
+    "Damietta University",
+  ],
+  alternates: {
+    canonical: "https://ieeedamietta.org/tracks/electronics",
+  },
+  openGraph: {
+    title: "IEEE Damietta | Advanced Electronics Track",
+    description:
+      "Meet the team and best member behind the IEEE Damietta Advanced Electronics track.",
+    url: "https://ieeedamietta.org/tracks/electronics",
+    images: ["/images/logo.jpg"],
+  },
+};
+
 const trackTeam = {
   instructor: {
     name: "Eng. Youssef Ahmed",

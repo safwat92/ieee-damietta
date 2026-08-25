@@ -6,14 +6,16 @@ import { redirect } from "next/navigation";
 export const metadata = {
   title: "Register",
   description:
-    "Register for IEEE Damietta membership and gain access to workshops, events, and student branch activities.",
-  robots: {
-    index: false,
-    follow: false,
-    googleBot: {
-      index: false,
-      follow: false,
-    },
+    "Register for IEEE Damietta membership and gain access to technical workshops, events, and student branch activities.",
+  keywords: ["IEEE Damietta register", "IEEE Damietta membership", "join IEEE DSB", "Damietta University engineering"],
+  alternates: {
+    canonical: "https://ieeedamietta.org/register",
+  },
+  openGraph: {
+    title: "IEEE Damietta | Member Registration",
+    description: "Join IEEE Damietta Student Branch today and access workshops, projects, and events.",
+    url: "https://ieeedamietta.org/register",
+    images: ["/images/logo.jpg"],
   },
 };
 

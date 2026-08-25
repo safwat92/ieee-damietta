@@ -6,6 +6,31 @@ import BestMemberSpotlight from "../micro/components/BestMemberSpotlight";
 
 const trackName = "Mechanical Analysis ";
 
+export const metadata = {
+  title: "Mechanical Analysis (ANSYS) Track",
+  description:
+    "Explore the Mechanical Analysis (ANSYS) track team at IEEE Damietta PES. Led by Head Eng. Mohamed Khaled, Vice Head Eng. Ahmed Ehab Moussa, and featuring Best Member Hamdi Ibrahem.",
+  keywords: [
+    "IEEE Damietta",
+    "ANSYS",
+    "Mechanical Analysis",
+    "FEA",
+    "Finite Element Analysis",
+    "PES Track",
+    "Damietta University",
+  ],
+  alternates: {
+    canonical: "https://ieeedamietta.org/tracks/ansys",
+  },
+  openGraph: {
+    title: "IEEE Damietta | Mechanical Analysis (ANSYS) Track",
+    description:
+      "Meet the team and best member behind the IEEE Damietta Mechanical Analysis (ANSYS) track.",
+    url: "https://ieeedamietta.org/tracks/ansys",
+    images: ["/images/logo.jpg"],
+  },
+};
+
 const trackTeam = {
   viceHead: {
     name: "Eng. Ahmed Ehab Moussa",

@@ -6,6 +6,30 @@ import BestMemberSpotlight from "../micro/components/BestMemberSpotlight";
 
 const trackName = "Mechanical Design";
 
+export const metadata = {
+  title: "Mechanical Design Track",
+  description:
+    "Learn mechanical design principles and CAD modeling at IEEE Damietta PES. Led by Head Eng. Moaz Mousa, supervisors Omar Sabry & Omar Rashad, and featuring Best Member Mohamed Ghad Mohamed Eid.",
+  keywords: [
+    "IEEE Damietta",
+    "Mechanical Design",
+    "CAD Modeling",
+    "Engineering Drawing",
+    "PES Track",
+    "Damietta University",
+  ],
+  alternates: {
+    canonical: "https://ieeedamietta.org/tracks/design",
+  },
+  openGraph: {
+    title: "IEEE Damietta | Mechanical Design Track",
+    description:
+      "Meet the leadership and best member behind the IEEE Damietta Mechanical Design track.",
+    url: "https://ieeedamietta.org/tracks/design",
+    images: ["/images/logo.jpg"],
+  },
+};
+
 const trackTeam = {
   instructor: {
     name: "Eng. Moaz Mousa",

@@ -6,6 +6,30 @@ import BestMemberSpotlight from "../micro/components/BestMemberSpotlight";
 
 const trackName = "Basic Electronics";
 
+export const metadata = {
+  title: "Basic Electronics Track",
+  description:
+    "Master electronic circuit fundamentals at IEEE Damietta RAS. Led by Head Eng. Youssef Ahmed, Vice Head Eng. Eyad Fayed, and featuring Best Member Omar Reda Mohammed Elsaeed.",
+  keywords: [
+    "IEEE Damietta",
+    "Basic Electronics",
+    "Circuits",
+    "Electronics Fundamentals",
+    "RAS Track",
+    "Damietta University",
+  ],
+  alternates: {
+    canonical: "https://ieeedamietta.org/tracks/basic-electronics",
+  },
+  openGraph: {
+    title: "IEEE Damietta | Basic Electronics Track",
+    description:
+      "Meet the leadership and best member behind the IEEE Damietta Basic Electronics track.",
+    url: "https://ieeedamietta.org/tracks/basic-electronics",
+    images: ["/images/logo.jpg"],
+  },
+};
+
 const trackTeam = {
   instructor: {
     name: "Eng. Youssef Ahmed",

@@ -6,6 +6,31 @@ import BestMemberSpotlight from "../micro/components/BestMemberSpotlight";
 
 const trackName = "Automation";
 
+export const metadata = {
+  title: "Automation Track",
+  description:
+    "Explore the Industrial Automation track team at IEEE Damietta RAS. Led by Head Eng. Abd Al-Rhman Beghida, Instructor Eng. Mahmoud Awad, and featuring Best Member Adel Mohamed Elshenawy.",
+  keywords: [
+    "IEEE Damietta",
+    "Automation",
+    "PLC",
+    "Industrial Automation",
+    "Control Systems",
+    "RAS Track",
+    "Damietta University",
+  ],
+  alternates: {
+    canonical: "https://ieeedamietta.org/tracks/automation",
+  },
+  openGraph: {
+    title: "IEEE Damietta | Automation Track",
+    description:
+      "Meet the team and best member behind the IEEE Damietta Industrial Automation track.",
+    url: "https://ieeedamietta.org/tracks/automation",
+    images: ["/images/logo.jpg"],
+  },
+};
+
 const trackTeam = {
   viceHead: {
     name: "Eng. Mahmoud Awad",

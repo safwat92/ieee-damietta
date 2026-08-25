@@ -6,14 +6,16 @@ import { redirect } from "next/navigation";
 export const metadata = {
   title: "Login",
   description:
-    "Secure login page for IEEE Damietta members. Access your account and event registrations.",
-  robots: {
-    index: false,
-    follow: false,
-    googleBot: {
-      index: false,
-      follow: false,
-    },
+    "Secure login page for IEEE Damietta members. Access your account, event registrations, and track resources.",
+  keywords: ["IEEE Damietta login", "IEEE Damietta member access", "IEEE DSB login"],
+  alternates: {
+    canonical: "https://ieeedamietta.org/login",
+  },
+  openGraph: {
+    title: "IEEE Damietta | Member Login",
+    description: "Access your IEEE Damietta account and member features.",
+    url: "https://ieeedamietta.org/login",
+    images: ["/images/logo.jpg"],
   },
 };
 

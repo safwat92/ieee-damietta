@@ -6,6 +6,31 @@ import BestMemberSpotlight from "./components/BestMemberSpotlight";
 
 const trackName = "Microcontrollers";
 
+export const metadata = {
+  title: "Microcontrollers Track",
+  description:
+    "Learn microcontroller programming and interfacing at IEEE Damietta RAS. Led by Head Eng. Yahia Hagag, Vice Head Eng. Omar Salama, and featuring Best Member Eyad Waleed Ayad.",
+  keywords: [
+    "IEEE Damietta",
+    "Microcontrollers",
+    "PIC Microcontroller",
+    "AVR",
+    "Embedded Hardware",
+    "RAS Track",
+    "Damietta University",
+  ],
+  alternates: {
+    canonical: "https://ieeedamietta.org/tracks/micro",
+  },
+  openGraph: {
+    title: "IEEE Damietta | Microcontrollers Track",
+    description:
+      "Meet the leadership and best member behind the IEEE Damietta Microcontrollers track.",
+    url: "https://ieeedamietta.org/tracks/micro",
+    images: ["/images/logo.jpg"],
+  },
+};
+
 const trackTeam = {
   viceHead: {
     name: "Eng. Omar Salama",

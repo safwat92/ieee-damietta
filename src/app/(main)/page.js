@@ -9,7 +9,9 @@ import Questions from "./components/Questions";
 import Chatbot from "./components/Chatbot";
 
 export const metadata = {
-  title: "IEEE Damietta Student Branch",
+  title: {
+    absolute: "IEEE Damietta Student Branch",
+  },
   description:
     "IEEE Damietta Student Branch official website. Discover workshops, events, member benefits, partners, achievements, and join our technical community.",
   keywords: [

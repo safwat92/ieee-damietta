@@ -6,6 +6,30 @@ import BestMemberSpotlight from "../micro/components/BestMemberSpotlight";
 
 const trackName = "Simulation SolidWorks";
 
+export const metadata = {
+  title: "SolidWorks Simulation Track",
+  description:
+    "Master 3D CAD modeling and SolidWorks engineering simulation at IEEE Damietta PES. Led by Head Eng. Ziad Ashraf Kaseb and featuring Best Member Aya Essam Elezaby.",
+  keywords: [
+    "IEEE Damietta",
+    "SolidWorks",
+    "3D CAD Modeling",
+    "SolidWorks Simulation",
+    "PES Track",
+    "Damietta University",
+  ],
+  alternates: {
+    canonical: "https://ieeedamietta.org/tracks/solid",
+  },
+  openGraph: {
+    title: "IEEE Damietta | SolidWorks Simulation Track",
+    description:
+      "Meet the team and best member behind the IEEE Damietta SolidWorks Simulation track.",
+    url: "https://ieeedamietta.org/tracks/solid",
+    images: ["/images/logo.jpg"],
+  },
+};
+
 const trackTeam = {
   instructor: {
     name: "Eng. Ziad Ashraf Kaseb",

@@ -52,6 +52,7 @@ export const metadata = {
   openGraph: {
     type: "website",
     url: "https://ieeedamietta.org/",
+    siteName: "IEEE DSB",
     title: "IEEE Damietta Branch | Empowering Engineering Students",
     description:
       "Register for workshops, follow events, and join the IEEE technical community at Damietta University.",

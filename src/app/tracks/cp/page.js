@@ -6,6 +6,31 @@ import BestMemberSpotlight from "../micro/components/BestMemberSpotlight";
 
 const trackName = "Competitive programming";
 
+export const metadata = {
+  title: "Competitive Programming Track",
+  description:
+    "Master data structures, algorithms, and problem solving at IEEE Damietta CS track. Led by Head Eng. Belal El Bably and featuring Best Member Nada Gamal Elhenawy Rezk.",
+  keywords: [
+    "IEEE Damietta",
+    "Competitive Programming",
+    "Algorithms",
+    "Data Structures",
+    "Problem Solving",
+    "Computer Society",
+    "Damietta University",
+  ],
+  alternates: {
+    canonical: "https://ieeedamietta.org/tracks/cp",
+  },
+  openGraph: {
+    title: "IEEE Damietta | Competitive Programming Track",
+    description:
+      "Meet the team and best member behind the IEEE Damietta Competitive Programming track.",
+    url: "https://ieeedamietta.org/tracks/cp",
+    images: ["/images/logo.jpg"],
+  },
+};
+
 const trackTeam = {
   instructor: {
     name: "Eng. Belal El Bably",

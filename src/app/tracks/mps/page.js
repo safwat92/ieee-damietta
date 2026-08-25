@@ -6,6 +6,30 @@ import BestMemberSpotlight from "../micro/components/BestMemberSpotlight";
 
 const trackName = "MPS";
 
+export const metadata = {
+  title: "MPS Track (Manufacturing Processes)",
+  description:
+    "Explore Manufacturing Processes and Production Systems at IEEE Damietta PES. Led by Head Eng. Menna Tollah Elkhniny and Vice Head Eng. Ahmed Belal.",
+  keywords: [
+    "IEEE Damietta",
+    "MPS",
+    "Manufacturing Processes",
+    "Production Systems",
+    "PES Track",
+    "Damietta University",
+  ],
+  alternates: {
+    canonical: "https://ieeedamietta.org/tracks/mps",
+  },
+  openGraph: {
+    title: "IEEE Damietta | MPS Manufacturing Track",
+    description:
+      "Meet the team behind the IEEE Damietta Manufacturing Processes and Systems (MPS) track.",
+    url: "https://ieeedamietta.org/tracks/mps",
+    images: ["/images/logo.jpg"],
+  },
+};
+
 const trackTeam = {
   viceHead: {
     name: "Eng. Ahmed Belal",
