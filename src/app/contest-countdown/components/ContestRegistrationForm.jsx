@@ -318,7 +318,7 @@ export default function ContestRegistrationForm() {
               >
                 <span className="flex items-center gap-2">
                   <Layers className="h-4 w-4 text-amber-400" />
-                  Select Track <span className="text-rose-400">*</span>
+                  Enter your Track <span className="text-rose-400">*</span>
                 </span>
                 {errors.track && (
                   <span className="flex items-center gap-1 text-xs text-rose-400">
@@ -358,7 +358,7 @@ export default function ContestRegistrationForm() {
                 {isSubmitting ? (
                   <span className="flex items-center gap-2 text-white">
                     <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                    Registering in database...
+                    Registering...
                   </span>
                 ) : (
                   <>

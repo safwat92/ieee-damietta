@@ -49,10 +49,10 @@ export default function ContestCountdownClient() {
           {/* Main Hero Heading */}
           <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl md:text-7xl">
             <span className="block text-white drop-shadow-md">
-              The Grand Engineering
+              The Grand Contest
             </span>
             <span className="mt-1 block bg-linear-to-r from-amber-300 via-sky-300 to-indigo-300 bg-clip-text text-transparent">
-              Championship & Hackathon
+              Revive Hackathon
             </span>
           </h1>
 
