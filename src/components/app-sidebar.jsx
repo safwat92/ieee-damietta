@@ -27,6 +27,7 @@ import {
   FileIcon,
   CommandIcon,
   CalendarSync,
+  Trophy,
 } from "lucide-react";
 import { createServer } from "@/app/utils/supabase/server";
 
@@ -53,7 +54,11 @@ const data = {
       icon: <ListIcon />,
     },
 
-    
+    {
+      title: "Contest Registrations",
+      url: "/dashboard/contest",
+      icon: <Trophy />,
+    },
     {
       title: "Automation dates",
       url: "/dashboard/automation",
@@ -64,14 +69,13 @@ const data = {
     //   url: "#",
     //   icon: <FolderIcon />,
     // },
-    
   ],
 };
 
 export async function AppSidebar({ ...props }) {
   const supabase = await createServer();
-  const {data: userData} = await supabase.auth.getUser();
-  
+  const { data: userData } = await supabase.auth.getUser();
+
   return (
     <Sidebar collapsible="offcanvas" {...props}>
       <SidebarHeader>
@@ -82,7 +86,7 @@ export async function AppSidebar({ ...props }) {
               className="data-[slot=sidebar-menu-button]:p-1.5!"
             >
               <a href="#">
-                <img src="/images/logo.jpg" alt="ieee" className="size-7"/>
+                <img src="/images/logo.jpg" alt="ieee" className="size-7" />
                 <span className="text-base font-semibold">IEEE Damietta</span>
               </a>
             </SidebarMenuButton>
