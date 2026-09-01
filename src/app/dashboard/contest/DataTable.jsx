@@ -131,20 +131,7 @@ export function DataTable({
     toast.success("CSV file downloaded successfully!");
   };
 
-  const handleCopyEmails = () => {
-    const emails = data
-      .map((d) => d.email)
-      .filter(Boolean)
-      .join(", ");
 
-    if (!emails) {
-      toast.error("No emails found to copy.");
-      return;
-    }
-
-    navigator.clipboard.writeText(emails);
-    toast.success(`Copied ${data.length} email addresses to clipboard!`);
-  };
 
   const table = useReactTable({
     data,
@@ -165,7 +152,6 @@ export function DataTable({
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
   });
 
   const handleTrackChange = (val) => {
@@ -241,16 +227,6 @@ export function DataTable({
 
         {/* Right: Actions */}
         <div className="flex flex-wrap items-center gap-2 self-end sm:self-auto">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleCopyEmails}
-            className="h-9 rounded-lg gap-1.5 text-xs"
-            title="Copy all contestant email addresses"
-          >
-            <Copy className="size-3.5 text-sky-500" />
-            Copy Emails
-          </Button>
 
           <Button
             variant="outline"
@@ -407,7 +383,7 @@ export function DataTable({
       </div>
 
       {/* Pagination Footer */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-1 text-xs text-muted-foreground">
+      {/* <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-1 text-xs text-muted-foreground">
         <div className="flex items-center gap-2">
           <span>Rows per page</span>
           <Select
@@ -486,7 +462,7 @@ export function DataTable({
             </Button>
           </div>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 }

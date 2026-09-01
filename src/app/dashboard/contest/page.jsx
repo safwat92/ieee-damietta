@@ -64,7 +64,7 @@ export default function ContestRegistrationsPage() {
       </div>
 
       {/* Stats Summary */}
-      <StatsCards data={registrations} />
+      {/* <StatsCards data={registrations} /> */}
 
       {/* Error Alert */}
       {error && (
