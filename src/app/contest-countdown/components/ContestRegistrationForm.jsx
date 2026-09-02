@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import {
   User,
   Mail,
@@ -25,13 +26,14 @@ import {
   Wrench,
   Code2,
   Lock,
+  Clock,
 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/app/utils/supabase/client";
 import { trackHubs } from "@/app/tracks/data/trackHubs";
 import CelebrationParticles from "@/app/components/CelebrationParticles";
 
-export default function ContestRegistrationForm() {
+export default function ContestRegistrationForm({ isExpired = false }) {
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -106,6 +108,11 @@ export default function ContestRegistrationForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (isExpired) {
+      toast.error("Registration is closed. The countdown has ended.");
+      return;
+    }
 
     // Check if user is already registered in localStorage
     const stored = localStorage.getItem("ieee_contest_registered_user");
@@ -195,7 +202,76 @@ export default function ContestRegistrationForm() {
       <div className="pointer-events-none absolute -inset-6 rounded-3xl bg-linear-to-b from-sky-500/10 via-amber-500/5 to-purple-600/10 blur-3xl -z-10" />
 
       {!isSubmitted ? (
-        <div className="overflow-hidden rounded-3xl border border-white/15 bg-slate-900/85 p-6 sm:p-10 shadow-2xl shadow-slate-950/80 backdrop-blur-2xl">
+        isExpired ? (
+          /* Registration Closed State when timer reaches 0 */
+          <div className="relative overflow-hidden rounded-3xl border border-rose-500/30 bg-slate-900/90 p-8 sm:p-12 shadow-2xl shadow-rose-950/40 backdrop-blur-2xl text-center animate-fadeIn">
+            {/* Ambient Background Glow */}
+            <div className="pointer-events-none absolute -inset-10 rounded-full bg-rose-600/10 blur-3xl -z-10" />
+
+            {/* Lock Icon Badge */}
+            <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-3xl border border-rose-500/30 bg-rose-500/10 text-rose-400 shadow-xl shadow-rose-500/10">
+              <Lock className="h-10 w-10" />
+            </div>
+
+            <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-rose-300 mb-4">
+              <Clock className="h-3.5 w-3.5" />
+              Registration Window Closed
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Registration Is Officially Closed
+            </h2>
+
+            <p className="mt-3 text-sm sm:text-base text-slate-300 max-w-lg mx-auto leading-relaxed">
+              The contest countdown has reached zero. New registrations are no longer being accepted for this edition.
+            </p>
+
+            {/* Information Cards */}
+            <div className="mt-8 rounded-2xl border border-white/10 bg-slate-950/70 p-6 max-w-lg mx-auto text-left space-y-4">
+              <div className="flex items-start gap-3.5">
+                <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-400/10 text-amber-300">
+                  <Sparkles className="h-4 w-4" />
+                </div>
+                <div>
+                  <h4 className="text-sm font-bold text-white">What Happens Next?</h4>
+                  <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">
+                    Track schedules, team groupings, and briefing sessions will be announced soon. Keep an eye on your email inbox.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3.5 pt-3 border-t border-white/5">
+                <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-400/10 text-sky-300">
+                  <Trophy className="h-4 w-4" />
+                </div>
+                <div>
+                  <h4 className="text-sm font-bold text-white">Already Registered?</h4>
+                  <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">
+                    If you registered earlier, your entry is securely saved in our database and your spot in the arena is confirmed.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Links */}
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="#highlights"
+                className="inline-flex items-center gap-2 rounded-xl bg-slate-800 hover:bg-slate-700 px-6 py-3 text-sm font-semibold text-white transition-all active:scale-95"
+              >
+                <span>Explore Tracks & Highlights</span>
+              </a>
+              <Link
+                href="/contest-countdown/teams"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-all active:scale-95"
+              >
+                <span>Team Registration Portal</span>
+                <ArrowRight className="h-4 w-4 text-slate-400" />
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <div className="overflow-hidden rounded-3xl border border-white/15 bg-slate-900/85 p-6 sm:p-10 shadow-2xl shadow-slate-950/80 backdrop-blur-2xl">
           {/* Header */}
           <div className="mb-8 text-center space-y-2">
             <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-sky-300">
@@ -376,6 +452,7 @@ export default function ContestRegistrationForm() {
             </div>
           </form>
         </div>
+        )
       ) : (
         /* Confirmed Ticket Card State */
         <div className="relative overflow-hidden rounded-3xl border border-emerald-500/40 bg-slate-900/90 p-6 sm:p-10 shadow-2xl shadow-emerald-500/10 backdrop-blur-2xl animate-fadeIn">

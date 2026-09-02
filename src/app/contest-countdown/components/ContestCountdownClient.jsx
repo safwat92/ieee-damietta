@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import CountdownTimer from "./CountdownTimer";
 import ContestRegistrationForm from "./ContestRegistrationForm";
 import ContestHighlights from "./ContestHighlights";
@@ -12,9 +12,26 @@ import {
   Rocket,
   Shield,
   Zap,
+  Lock,
 } from "lucide-react";
 
+// Official contest registration deadline
+const CONTEST_TARGET_DATE = new Date(2026, 8, 3);
+
 export default function ContestCountdownClient() {
+  const [isExpired, setIsExpired] = useState(false);
+
+  const handleExpire = useCallback((expired) => {
+    setIsExpired(expired);
+  }, []);
+
+  // Check immediately on mount in case deadline is already reached
+  useEffect(() => {
+    if (new Date().getTime() >= CONTEST_TARGET_DATE.getTime()) {
+      setIsExpired(true);
+    }
+  }, []);
+
   const scrollToForm = () => {
     const el = document.getElementById("register-form");
     if (el) {
@@ -65,13 +82,20 @@ export default function ContestCountdownClient() {
 
           {/* CTA Buttons */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <button
-              onClick={scrollToForm}
-              className="flex items-center gap-2 rounded-2xl bg-linear-to-r from-amber-400 to-amber-500 px-7 py-3.5 text-base font-bold text-slate-950 shadow-xl shadow-amber-500/25 transition-all duration-300 hover:scale-105 hover:bg-amber-300 active:scale-95 cursor-pointer"
-            >
-              <Rocket className="h-5 w-5" />
-              <span>Register for Contest</span>
-            </button>
+            {isExpired ? (
+              <div className="flex items-center gap-2 rounded-2xl border border-rose-500/40 bg-rose-950/50 px-7 py-3.5 text-base font-bold text-rose-300 shadow-xl backdrop-blur-md">
+                <Lock className="h-5 w-5 text-rose-400" />
+                <span>Registration Closed</span>
+              </div>
+            ) : (
+              <button
+                onClick={scrollToForm}
+                className="flex items-center gap-2 rounded-2xl bg-linear-to-r from-amber-400 to-amber-500 px-7 py-3.5 text-base font-bold text-slate-950 shadow-xl shadow-amber-500/25 transition-all duration-300 hover:scale-105 hover:bg-amber-300 active:scale-95 cursor-pointer"
+              >
+                <Rocket className="h-5 w-5" />
+                <span>Register for Contest</span>
+              </button>
+            )}
 
             <a
               href="#highlights"
@@ -85,12 +109,15 @@ export default function ContestCountdownClient() {
 
         {/* Countdown Section */}
         <section className="mt-16 sm:mt-20">
-          <CountdownTimer targetDate={new Date(2026, 8, 3)} />
+          <CountdownTimer
+            targetDate={CONTEST_TARGET_DATE}
+            onExpire={handleExpire}
+          />
         </section>
 
         {/* Registration Form Section */}
         <section id="register-form" className="mt-16 sm:mt-24 scroll-mt-24">
-          <ContestRegistrationForm />
+          <ContestRegistrationForm isExpired={isExpired} />
         </section>
 
         {/* Highlights, Perks & Roadmap */}
