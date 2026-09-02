@@ -60,6 +60,11 @@ const data = {
       icon: <Trophy />,
     },
     {
+      title: "Contest Teams",
+      url: "/dashboard/teams",
+      icon: <UsersIcon />,
+    },
+    {
       title: "Automation dates",
       url: "/dashboard/automation",
       icon: <CalendarSync />,

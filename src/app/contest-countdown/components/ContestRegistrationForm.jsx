@@ -31,7 +31,6 @@ import { supabase } from "@/app/utils/supabase/client";
 import { trackHubs } from "@/app/tracks/data/trackHubs";
 import CelebrationParticles from "@/app/components/CelebrationParticles";
 
-
 export default function ContestRegistrationForm() {
   const [formData, setFormData] = useState({
     fullName: "",
@@ -141,7 +140,9 @@ export default function ContestRegistrationForm() {
 
       if (error) {
         console.error("Supabase insert error:", error);
-        toast.error(error.message || "Failed to save registration in database.");
+        toast.error(
+          error.message || "Failed to save registration in database.",
+        );
         setIsSubmitting(false);
         return;
       }
@@ -166,7 +167,7 @@ export default function ContestRegistrationForm() {
       try {
         localStorage.setItem(
           "ieee_contest_registered_user",
-          JSON.stringify(generatedTicket)
+          JSON.stringify(generatedTicket),
         );
       } catch (err) {
         console.warn("LocalStorage save error:", err);
@@ -184,7 +185,6 @@ export default function ContestRegistrationForm() {
       setIsSubmitting(false);
     }
   };
-
 
   return (
     <div className="relative mx-auto w-full max-w-3xl px-4 py-8">
@@ -329,8 +329,9 @@ export default function ContestRegistrationForm() {
               </label>
 
               <div className="relative">
-                <input type="text"
-                placeholder="e.g. Microcontrollers"
+                <input
+                  type="text"
+                  placeholder="e.g. Microcontrollers"
                   id="track"
                   value={formData.track}
                   onChange={(e) => handleChange("track", e.target.value)}
@@ -340,9 +341,7 @@ export default function ContestRegistrationForm() {
                       : "border-white/10 hover:border-white/20 focus:border-amber-400 focus:ring-amber-400/20"
                   }`}
                 />
-                  
               </div>
-
             </div>
 
             {/* Submission Button */}
@@ -370,7 +369,9 @@ export default function ContestRegistrationForm() {
 
               <div className="mt-4 flex items-center justify-center gap-2 text-xs text-slate-400">
                 <ShieldCheck className="h-4 w-4 text-emerald-400" />
-                <span>Direct Supabase database sync • One entry per participant</span>
+                <span>
+                  Direct Supabase database sync • One entry per participant
+                </span>
               </div>
             </div>
           </form>
@@ -385,7 +386,9 @@ export default function ContestRegistrationForm() {
             </div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-emerald-300">
               <Lock className="h-3.5 w-3.5" />
-              {isAlreadyRegistered ? "Already Registered" : "Registration Confirmed"}
+              {isAlreadyRegistered
+                ? "Already Registered"
+                : "Registration Confirmed"}
             </div>
             <h2 className="mt-2 text-3xl font-extrabold text-white">
               {isAlreadyRegistered
@@ -469,7 +472,6 @@ export default function ContestRegistrationForm() {
                 </p>
               </div>
             </div>
-
           </div>
 
           {/* Action Links */}

@@ -58,8 +58,9 @@ export default function ContestCountdownClient() {
 
           {/* Subtitle description */}
           <p className="mx-auto mt-6 max-w-2xl text-base text-slate-300 sm:text-lg md:text-xl leading-relaxed">
-            Step into the arena. Test your skills across robotics, embedded hardware,
-            simulation, power systems, and competitive programming against the brightest minds.
+            Step into the arena. Test your skills across robotics, embedded
+            hardware, simulation, power systems, and competitive programming
+            against the brightest minds.
           </p>
 
           {/* CTA Buttons */}
@@ -84,7 +85,7 @@ export default function ContestCountdownClient() {
 
         {/* Countdown Section */}
         <section className="mt-16 sm:mt-20">
-          <CountdownTimer targetDate={new Date(2026, 8, 3)}/>
+          <CountdownTimer targetDate={new Date(2026, 8, 3)} />
         </section>
 
         {/* Registration Form Section */}
@@ -100,4 +101,3 @@ export default function ContestCountdownClient() {
     </div>
   );
 }
-
