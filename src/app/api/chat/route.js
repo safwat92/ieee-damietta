@@ -45,7 +45,7 @@ export async function POST(req) {
     }
 
     const ai = new GoogleGenAI({ apiKey });
-
+    
     // Build the interaction request
     const interactionConfig = {
       model: "gemini-3.5-flash-lite",

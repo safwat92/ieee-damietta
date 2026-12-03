@@ -1,6 +1,5 @@
 import Footer from "../components/Footer";
 import Nav from "../components/Nav";
-import AcademicInfo from "./components/AcademicInfo";
 import PersonalInfo from "./components/PersonalInfo";
 import UserDetails from "./components/UserDetails";
 import { useAuth } from "@/app/utils/hooks/useAuth";
