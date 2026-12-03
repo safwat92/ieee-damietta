@@ -105,6 +105,7 @@ const page = () => {
         <div className="min-h-screen bg-slate-950 text-white relative overflow-hidden">
             <Nav />
 
+
             {bubbles.map((bubble) => (
                 <div
                     key={bubble.id}
