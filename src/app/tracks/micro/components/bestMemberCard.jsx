@@ -6,7 +6,7 @@ import { Sparkles, Trophy } from "lucide-react";
 
 const traits = ["Commitment", "Teamwork", "Creativity"];
 
-const BestMemberCard = ({ className, rank }) => {
+const BestMemberCard = ({ className, rank, member }) => {
     const cardRef = useRef(null);
     const isInView = useInView(cardRef, { amount: 0.4 });
 
@@ -105,10 +105,10 @@ const BestMemberCard = ({ className, rank }) => {
                             <div className="absolute inset-0 animate-pulse rounded-full bg-linear-to-br from-amber-400/40 via-fuchsia-500/20 to-sky-400/30" />
                             <div className="relative h-full w-full overflow-hidden rounded-full border-4 border-amber-300/50 bg-slate-900 shadow-[0_0_40px_rgba(251,191,36,0.35)] ring-4 ring-amber-400/20">
                                 <Image
-                                    // src={member.photo}
-                                    // alt={member.name}
+                                    src={member.photo}
+                                    alt={member.name}
                                     fill
-                                    // className={`object-cover ${imagePos}`}
+                                    className={`object-cover`}
                                     priority
                                 />
                                 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.18),transparent_45%)]" />
@@ -117,18 +117,15 @@ const BestMemberCard = ({ className, rank }) => {
 
                         <div>
                             <h3 className="bg-linear-to-r from-amber-200 via-white to-amber-100 bg-clip-text text-3xl font-bold tracking-tight text-transparent">
-                                {/* {member.name} */}
-                                fkjsdfkls
+                                {member.name}
                             </h3>
                             <p className="mt-2 text-amber-200/90">
-                                {/* {member.title} */}
-                                jfklsdjflk
+                                {member.title}
                             </p>
                         </div>
 
                         <p className="mx-auto max-w-xl text-sm leading-7 text-slate-200">
-                            fjsdkfljs
-                            {/* {member.description} */}
+                            {member.description}
                         </p>
 
                         <div className="grid gap-3 sm:grid-cols-3">
@@ -149,12 +146,6 @@ const BestMemberCard = ({ className, rank }) => {
                     <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-slate-950/80 to-transparent" />
                 </div>
             </motion.div>
-            
-
-            
-
-                            
-
         </>
     );
 };

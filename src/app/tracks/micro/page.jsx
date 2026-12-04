@@ -4,6 +4,8 @@ import Footer from "../../components/Footer";
 import BestMemberSpotlight from "./components/BestMemberSpotlight";
 import TrackGallerySlider from "./components/TrackGallerySlider";
 import BestMemberCard from "./components/bestMemberCard";
+import Sessions from "./components/Session";
+import ProjectsSection from "./components/Projects";
 const trackName = "Microcontrollers";
 
 export const metadata = {
@@ -71,15 +73,32 @@ const trackTeam = {
         description: `The standout member of the ${trackName} track this season, excelling in execution, collaboration, and creativity.`,
         photo: "/images/branch-members/eyad-waleed.jpeg",
     },
+    secondBestMember: {
+        name: "Mahmoud Mohamed Mahfouz",
+        title: "2nd Best Member",
+        description: `Honored as the second-best member of the ${trackName} track, demonstrating exceptional skills and teamwork throughout the season.`,
+        photo: "/images/branch-members/mahfouz.png",
+    },
+    thirdBestMember: {
+        name: "Ali Mohamed Foad",
+        title: "3rd Best Member",
+        description: `Honored as the third-best member of the ${trackName} track, demonstrating exceptional skills and teamwork throughout the season.`,
+        photo: "/images/branch-members/ali-foad.jpg",
+    },
 };
 
 const gallery = [
-    "/images/ras/1.png",
-    "/images/ras/3.png",
-    "/images/ras/4.png",
-    "/images/ras/5.png",
-    "/images/ras/7.png",
-    "/images/ras/8.png",
+    "/images/ras/1.jpeg",
+    "/images/ras/2.jpeg",
+    "/images/ras/3.jpeg",
+    "/images/ras/4.jpeg",
+    "/images/ras/5.jpeg",
+    "/images/ras/7.jpeg",
+    "/images/ras/8.jpeg",
+    "/images/ras/9.jpeg",
+    "/images/ras/10.jpeg",
+    "/images/ras/11.jpeg",
+    "/images/ras/12.jpeg",
 ];
 
 const bubbles = [
@@ -104,7 +123,6 @@ const page = () => {
     return (
         <div className="min-h-screen bg-slate-950 text-white relative overflow-hidden">
             <Nav />
-
 
             {bubbles.map((bubble) => (
                 <div
@@ -248,120 +266,64 @@ const page = () => {
                             </div>
                         </div>
                     </div>
-
-                    <div className="py-12" id="sessions">
-                        <TrackGallerySlider
-                            images={gallery}
-                            track={"Microcontrollers Session"}
-                        />
-                    </div>
-
-                    <div>
-                        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl text-center mb-40">
-                            <span className="bg-linear-to-r from-amber-200 via-white to-sky-200 bg-clip-text text-transparent">
-                                Now, Our best members!
-                            </span>
-                        </h1>
-
-                        <div
-                            id="best-members"
-                            className="py-6 flex gap-8 flex-col md:flex-row"
-                        >
-                            <BestMemberCard rank={2} />
-                            <BestMemberCard
-                                className="md:-translate-y-20"
-                                rank={1}
-                            />
-                            <BestMemberCard rank={3} />
-                        </div>
-                    </div>
                 </section>
 
-                <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8" id="final-projects">
+                <div className="py-12" id="sessions">
+                    <TrackGallerySlider
+                        images={gallery}
+                        track={"Microcontrollers"}
+                    />
+                </div>
+
+                <div
+                    className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8"
+                    id="best-members"
+                >
+                    <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl text-center mb-40">
+                        <span className="bg-linear-to-r from-amber-200 via-white to-sky-200 bg-clip-text text-transparent">
+                            Now, Our best members!
+                        </span>
+                    </h1>
+
+                    <div
+                        id="best-members"
+                        className="py-6 flex gap-8 flex-col md:flex-row"
+                    >
+                        <BestMemberCard
+                            rank={2}
+                            member={trackTeam.secondBestMember}
+                        />
+                        <BestMemberCard
+                            className="md:-translate-y-20"
+                            rank={1}
+                            member={trackTeam.bestMember}
+                        />
+                        <BestMemberCard
+                            rank={3}
+                            member={trackTeam.thirdBestMember}
+                        />
+                    </div>
+                </div>
+
+                <div
+                    className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8"
+                    id="final-projects"
+                >
+                    <Sessions />
+                </div>
+
+                <div
+                    className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8"
+                    id="final-projects"
+                >
                     <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl text-center mb-20">
                         <span className="bg-linear-to-r from-amber-200 via-white to-sky-200 bg-clip-text text-transparent">
                             The Final Projects!!
                         </span>
                     </h1>
 
-                    <div>
-                        <div className="rounded-[2rem] border border-white/10 bg-slate-900/80 p-8 shadow-2xl shadow-slate-950/40 flex flex-col-reverse md:flex-row gap-8 mb-10">
-                            <div className="flex-1">
-                                <h2 className="mb-6 text-2xl font-bold text-white">
-                                    Project 1
-                                </h2>
-                                <p>
-                                    Lorem, ipsum dolor sit amet consectetur
-                                    adipisicing elit. Ipsam illo nulla explicabo
-                                    nihil consequuntur a, minus molestias vel!
-                                    Nihil nobis repellendus voluptatem sed
-                                    maxime asperiores magnam odio perspiciatis
-                                    iure nemo?
-                                </p>
+                    <ProjectsSection />
 
-                                <ol>
-                                    <h2 className="my-4 text-2xl font-bold text-white">
-                                        Team members:
-                                    </h2>
-                                    <li>1. jfsfjlk</li>
-                                    <li>2. jfsfjlk</li>
-                                    <li>3. jfsfjlk</li>
-                                </ol>
-
-                                <a
-                                    href=""
-                                    className={`mt-12 group flex flex-col gap-3 rounded-3xl border p-5 text-left transition-all duration-200 border-sky-400/40 bg-sky-500/10 shadow-[0_20px_55px_-38px_rgba(56,189,248,0.6)]}`}
-                                >Project link</a>
-                            </div>
-
-                            <div className="flex-1">
-                                <img
-                                    src="/images/workshops/micro-project1.jpeg"
-                                    alt="fjkls"
-                                    className=" ml-auto rounded-[2rem]"
-                                />
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <div className="rounded-[2rem] border border-white/10 bg-slate-900/80 p-8 shadow-2xl shadow-slate-950/40 flex flex-col-reverse md:flex-row gap-8">
-                            <div className="flex-1">
-                                <h2 className="mb-6 text-2xl font-bold text-white">
-                                    Project 1
-                                </h2>
-                                <p>
-                                    Lorem, ipsum dolor sit amet consectetur
-                                    adipisicing elit. Ipsam illo nulla explicabo
-                                    nihil consequuntur a, minus molestias vel!
-                                    Nihil nobis repellendus voluptatem sed
-                                    maxime asperiores magnam odio perspiciatis
-                                    iure nemo?
-                                </p>
-
-                                <ol>
-                                    <h2 className="my-4 text-2xl font-bold text-white">
-                                        Team members:
-                                    </h2>
-                                    <li>1. jfsfjlk</li>
-                                    <li>2. jfsfjlk</li>
-                                    <li>3. jfsfjlk</li>
-                                </ol>
-
-                                <a
-                                    href=""
-                                    className={`mt-12 group flex flex-col gap-3 rounded-3xl border p-5 text-left transition-all duration-200 border-sky-400/40 bg-sky-500/10 shadow-[0_20px_55px_-38px_rgba(56,189,248,0.6)]}`}
-                                >Project link</a>
-                            </div>
-
-                            <div className="flex-1">
-                                <img
-                                    src="/images/workshops/micro-project1.jpeg"
-                                    alt="fjkls"
-                                    className=" ml-auto rounded-[2rem]"
-                                />
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </main>
 
